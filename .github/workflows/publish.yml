@@ -1,5 +1,7 @@
 name: Verify and publish manager
 on:
+  repository_dispatch:
+    types: [signed-manager, check-manager]
   workflow_dispatch:
     inputs:
       version:
@@ -27,6 +29,6 @@ jobs:
       - name: Check signature, package and version before publication
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
-          PROMOTE: ${{ inputs.publish }}
+          VERSION: ${{ inputs.version || github.event.client_payload.version }}
+          PROMOTE: ${{ inputs.publish || github.event.action == 'signed-manager' }}
         run: ./.github/Publish.ps1 -Version $env:VERSION -Publish:($env:PROMOTE -eq 'true')
