@@ -1,50 +1,83 @@
 param([Parameter(Mandatory)][string]$Version,[switch]$Publish)
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
-if($Version -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+\z'){throw 'Bad version'}
+. "$PSScriptRoot/Channel.ps1"
+if($Version -cnotmatch '^\d+\.\d+\.\d+\z'){throw 'Invalid release version'}
+if((HexDigest "$PSScriptRoot/manager-public.xml") -cne '36815f374897f84c445dbc59659962dce97bd3ab7486f5f6f71606a217fa05ca'){throw 'Wrong trust anchor'}
+$key=[Security.Cryptography.RSA]::Create()
+$key.FromXmlString((Get-Content "$PSScriptRoot/manager-public.xml" -Raw))
+Test-Channel . $key -Installed
+$old=Read-Json manager.json
+$prev=Read-Json latest.json
 $tag="manager-v$Version"
-$exe='ICARUS-Manager-Setup.exe'
-$zip='ICARUS-ClientPack-1.5.1-161510.zip'
-$expectedZip='8efb0ecb8455fbfd154564cf2041f441662f3ca858e4811137c1e7ef6c7a790a'
-$old=Get-Content manager.json -Raw | ConvertFrom-Json
-$dir=New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString('N')))
-$release=gh release view $tag --json isDraft,assets,tagName | ConvertFrom-Json
+$dir=(New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString('N')))).FullName
+$release=gh release view $tag --json isDraft,assets,tagName|ConvertFrom-Json
 if($release.tagName -cne $tag){throw 'Tag mismatch'}
-if($Version -ceq $old.version -and !$Publish){
- $meta=$old
-}else{
- if([Version]$Version -le [Version]$old.version){throw 'Not an upgrade'}
- if(Compare-Object @($exe,$zip,'manager.json','SHA256SUMS.txt') @($release.assets.name) -CaseSensitive){throw 'Unexpected assets'}
- gh release download $tag -p manager.json -D $dir
- $meta=Get-Content "$dir/manager.json" -Raw | ConvertFrom-Json
+$exe='ICARUS-Manager-Setup.exe'
+function Fetch-Assets($TagName,$Names,$Folder){
+ $flags=@()
+ foreach($n in $Names){$flags+='-p';$flags+=$n}
+ gh release download $TagName @flags -D $Folder
 }
-if($meta.product -cne 'ICARUSManager' -or $meta.version -cne $Version -or $meta.sha256 -cnotmatch '^[a-f0-9]{64}\z'){throw 'Invalid manifest'}
-$rsa=[Security.Cryptography.RSA]::Create()
-$rsa.FromXmlString([IO.File]::ReadAllText("$PSScriptRoot/manager-public.xml"))
-$data=[Text.Encoding]::UTF8.GetBytes((@('ICARUSManager','stable',$Version,$meta.sha256) -join [char]10))
-if(!$rsa.VerifyData($data,[Convert]::FromBase64String($meta.signature),[Security.Cryptography.HashAlgorithmName]::SHA256,[Security.Cryptography.RSASignaturePadding]::Pkcs1)){throw 'Signature mismatch'}
-$rsa.Dispose()
-gh release download $tag -p $exe -p $zip -p SHA256SUMS.txt -D $dir
-$checks=Get-Content "$dir/SHA256SUMS.txt"
-foreach($file in $exe,$zip){
- $hash=(Get-FileHash "$dir/$file").Hash.ToLowerInvariant()
- $expected=if($file -eq $exe){$meta.sha256}else{$expectedZip}
- if($hash -cne $expected -or $checks -cnotcontains "$hash  $file"){throw "Digest mismatch: $file"}
+function Check-Remote($TagName,$Names,$Folder){
+ Fetch-Assets $TagName $Names $Folder
+ foreach($n in $Names){
+  if((HexDigest "$Folder/$n") -cne (HexDigest "$dir/$n")){throw "Download mismatch $n"}
+ }
 }
-if(([version](Get-Item "$dir/$exe").VersionInfo.FileVersion).ToString(3) -cne $Version){throw 'Embedded version mismatch'}
-Write-Host "Verified $tag RSA, EXE and ZIP"
+if(!$Publish -and $Version -ceq $old.version){
+ $zip="ICARUS-ClientPack-$($prev.version)-161510.zip"
+ Fetch-Assets $tag @($exe,$zip,'SHA256SUMS.txt') $dir
+ $expected=if($Version -ceq '1.4.3'){'8efb0ecb8455fbfd154564cf2041f441662f3ca858e4811137c1e7ef6c7a790a'}else{(Read-Json bundle.json).full}
+ if((HexDigest "$dir/$zip") -cne $expected -or (HexDigest "$dir/$exe") -cne $old.sha256 -or ([version](Get-Item "$dir/$exe").VersionInfo.FileVersion).ToString(3) -cne $Version){throw 'Current assets mismatch'}
+ $checks=Get-Content "$dir/SHA256SUMS.txt"
+ if($checks -cnotcontains "$expected  $zip" -or $checks -cnotcontains "$($old.sha256)  $exe"){throw 'Checksums'}
+ Write-Host 'PASS current signed versions and downloaded assets'
+ return
+}
+if([version]$Version -le [version]$old.version){throw 'Not an upgrade'}
+$meta=@('manager.json','latest.json','catalog.json','bundle.json','SHA256SUMS.txt')
+Fetch-Assets $tag $meta $dir
+$m=Read-Json "$dir/manager.json";$c=Read-Json "$dir/latest.json"
+if($m.version -cne $Version -or $c.version -cnotmatch '^\d+\.\d+\.\d+\z' -or $c.build -notmatch '^\d{1,12}\z'){throw 'Invalid candidate'}
+$zip="ICARUS-ClientPack-$($c.version)-161510.zip"
+$assets=@($exe,$zip)
+$changed=$prev.version -cne $c.version
+if($changed){
+ $patch="Icarus-client-$($c.build).zip"
+ $clientTag="client-$($c.build)"
+ $assets+=$patch
+}
+$all=$meta+$assets
+if(Compare-Object $all @($release.assets.name) -CaseSensitive){throw 'Unexpected assets'}
+Fetch-Assets $tag $assets $dir
+Test-Channel $dir $key
+$key.Dispose()
+python -I "$PSScriptRoot/channel.py" . $dir
+Write-Host "Verified manager $Version and pack $($c.version)"
 if(!$Publish){return}
-if($checks.Count -ne 2){throw 'Unexpected checksum entries'}
-if($release.isDraft){gh release edit $tag --draft=false --latest}
-gh release download $tag -p $exe -p $zip -D "$dir/published"
-foreach($file in $exe,$zip){
- if((Get-FileHash "$dir/$file").Hash -ne (Get-FileHash "$dir/published/$file").Hash){throw 'Public download mismatch'}
+if($changed){
+ $found=gh release list --limit 100 --json tagName,isDraft|ConvertFrom-Json|Where-Object tagName -ceq $clientTag
+ if(!$found){
+  gh release create $clientTag "$dir/$patch" --draft --target main --title "ClientPack $($c.version) incremental update" --notes "Automatic delta for ClientPack $($prev.version) to $($c.version). Use the full manager installer for fresh installations."
+ }
+ Check-Remote $clientTag @($patch) "$dir/check-patch"
+ if(!$found -or $found.isDraft){gh release edit $clientTag --draft=false --latest=false}
+ Check-Remote $clientTag @($patch) "$dir/live-patch"
 }
-[ordered]@{product='ICARUSManager';version=$Version;sha256=$meta.sha256;signature=$meta.signature}|ConvertTo-Json|Set-Content manager.json -Encoding utf8NoBOM
+if($release.isDraft){gh release edit $tag --draft=false --latest}
+Check-Remote $tag $all "$dir/live"
+if($changed){
+ $archive="patches/$($prev.version).json"
+ if(Test-Path $archive){throw 'Patch history already exists'}
+ Copy-Item "$dir/latest.json" $archive
+ git add -- $archive
+}
+foreach($n in 'manager.json','latest.json','catalog.json','bundle.json'){Copy-Item "$dir/$n" $n -Force}
 $readme=Get-Content README.md -Raw
-$readme.Replace("manager-v$($old.version)","manager-v$Version").Replace("ICARUS Manager $($old.version)","ICARUS Manager $Version")|Set-Content README.md -Encoding utf8NoBOM -NoNewline
+$readme.Replace("manager-v$($old.version)","manager-v$Version").Replace("ICARUS Manager $($old.version)","ICARUS Manager $Version").Replace("繁中模組包 $($prev.version)","繁中模組包 $($c.version)")|Set-Content README.md -Encoding utf8NoBOM -NoNewline
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-git add manager.json README.md
-git commit -m "Publish verified manager $Version"
+git add manager.json latest.json catalog.json bundle.json README.md
+git commit -m "Publish verified manager $Version and client $($c.version)"
 git push origin HEAD:main
