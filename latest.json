@@ -1,8 +1,13 @@
 {
-  "schema": 1,
-  "product": "icarus-clientpack-zhTW",
-  "channel": "stable",
-  "version": "1.4.0",
-  "build": 2026120901,
-  "revision": "2026.12.09-pet-details01-zhTW"
+    "schema":  1,
+    "product":  "icarus-clientpack-zhTW",
+    "channel":  "stable",
+    "version":  "1.5.0",
+    "build":  2026121301,
+    "revision":  "2026.12.13-ursa01-zhTW",
+    "fromVersion":  "1.4.0",
+    "fromRevision":  "2026.12.09-pet-details01-zhTW",
+    "gameDataSha256":  "02839ee8d484db4c8ede69a24bb6c6aa23178cdacff543f1d7ad8512a9a73133",
+    "sha256":  "fd383d3e36643dfc1184b3355a8967a2f38a806132dd7a32e17284fe1d25fbcf",
+    "signature":  "avzzjFFc0nnisLjelJ5FlXLjl7+kdwlRYXxNBshuV50qKftLoMMwHzJCRELEUVrOrHlM7KEQj3M65rPgQfOFr9U9djCXvZQlbTlexKrx7ozfCVT/Iuemxt0RqP5X0HWKPxTbLv63D3xYmizHozFoXq20TYdfvUTvo/0y9h9gIatQhdQ2+qdVuFHgeZrc20EC8+6Nc10dGujJgAYpxKvpp4CsgB4eMe9o8VzD+8ZQ97gOsfzjSdDvPt777M2tqfVqkJ67kTKnr8sAYev5hcL3Do3yL1yZ7kuFRd8wZLAB6375+Qd3EywIQglx3ve62XPWvIWHjbM9gVm90jhczCaAm6IfZreKHeTapyWq6Cvua1O6RdFmBaVdZtvpovm/T2i4VsOlO7RZbQdffGZDUrLMyc7V9Fs5fnqxhLYEYLAU845JTtkTnG8Oc6hdZcAcEP2jPxhyq5LgVnq1cujYZeOEqPLkwZ3UY9ysYTtpVG6mXPgeNxfwfm7qTrkVrugrIWFt"
 }
