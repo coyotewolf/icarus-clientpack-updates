@@ -22,7 +22,7 @@ if($meta.product -cne 'ICARUSManager' -or $meta.version -cne $Version -or $meta.
 $rsa=[Security.Cryptography.RSA]::Create()
 $rsa.FromXmlString([IO.File]::ReadAllText("$PSScriptRoot/manager-public.xml"))
 $data=[Text.Encoding]::UTF8.GetBytes((@('ICARUSManager','stable',$Version,$meta.sha256) -join [char]10))
-if(!$rsa.VerifyData($data,[Convert]::FromBase64String($meta.signature),'SHA256','Pkcs1')){throw 'Signature mismatch'}
+if(!$rsa.VerifyData($data,[Convert]::FromBase64String($meta.signature),[Security.Cryptography.HashAlgorithmName]::SHA256,[Security.Cryptography.RSASignaturePadding]::Pkcs1)){throw 'Signature mismatch'}
 $rsa.Dispose()
 gh release download $tag -p $exe -p $zip -p SHA256SUMS.txt -D $dir
 $checks=Get-Content "$dir/SHA256SUMS.txt"
