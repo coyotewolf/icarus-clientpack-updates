@@ -1,22 +1,29 @@
-# ICARUS Manager 1.1.0 與繁中模組包 1.5.0
+# ICARUS Manager 1.2.0 與繁中模組包 1.5.0
 
-[下載 Windows x64 安裝程式](https://github.com/coyotewolf/icarus-clientpack-updates/releases/download/manager-v1.1.0/ICARUS-Manager-Setup.exe) · [離線 ZIP 與 SHA-256](https://github.com/coyotewolf/icarus-clientpack-updates/releases/tag/manager-v1.1.0)
+[下載 Windows x64 安裝程式](https://github.com/coyotewolf/icarus-clientpack-updates/releases/download/manager-v1.2.0/ICARUS-Manager-Setup.exe) · [離線 ZIP 與 SHA-256](https://github.com/coyotewolf/icarus-clientpack-updates/releases/tag/manager-v1.2.0)
 
 **這版模組包適用 ICARUS 3.1.0.161510（Ursa，Steam Build 27305688）。** 請確認專用伺服器使用相容的資料表。此為非官方玩家端工具，沒有更新伺服器。多人建造、馴養與交易功能仍待進入世界驗證。Week 261 舊包僅適用 3.0.39.161024。
 
 ## 安裝與更新
 
 1. 關閉遊戲、舊版管理器及本機專服。下載 ICARUS-Manager-Setup.exe，核對 SHA256SUMS.txt 後執行。需要 Windows x64 和 .NET Framework 4.8。尚無 Windows Authenticode 簽章，可能出現信譽警告。不要停用防毒軟體。
-2. 安裝程式會尋找 Steam 遊戲位置，多份可選，未找到可手選。預設勾選一併安裝模組包，直接按「一鍵安裝」。首次安裝會把地圖鍵設為 N。若只要管理器可取消勾選。離線安裝請把完整的 ICARUS-ClientPack-1.5.0-161510.zip 與 EXE 放在同一資料夾，無須解壓。管理器安裝到目前使用者的 LocalAppData。若遊戲或模組有衝突，管理器會保留，模組包不會強制覆蓋。
+2. 安裝程式會尋找 Steam 遊戲位置，多份可選，未找到可手選。預設勾選安裝模組包與設定 Steam。按「一鍵安裝」即可，不必複製貼上。若只想安裝管理器，請取消兩個選項。首次安裝會把地圖鍵設為 N。離線安裝請把完整的 ICARUS-ClientPack-1.5.0-161510.zip 與 EXE 放在同一資料夾，無須解壓。管理器安裝到目前使用者的 LocalAppData。若遊戲或模組有衝突，管理器會保留，模組包不會強制覆蓋。
 3. 已裝 1.4.0 的玩家請先更新管理器。符合原發布包或已知繁中修訂版時，升級只換三個 PAK，保留現有 Lua 及個人設定。全新安裝包含原公開包的六個 Lua 模組，不含其他私人實驗檔。為避免新舊檔同時載入並支援舊版差分更新，沿用檔名中的 1_4、Week261 和 161024，內容已按 3.1.0.161510 重建。請以安裝紀錄與雜湊判斷版本。
-4. 管理器啟動時會自動查詢版本，也可在「更新設定」手動檢查。管理器本身有新版時請下載新版安裝程式。從管理器開遊戲會在啟動前檢查模組包。若從 Steam 啟動，請先備份原選項，按「複製 Steam 選項」貼到 Steam → ICARUS → 內容 → 一般 → 啟動選項。原有 -dx12 等參數加在 %command% 後方，避免重複加入其他啟動器。
+4. 管理器啟動時會自動查詢版本，也可在「更新設定」手動檢查。管理器本身有新版時請下載新版安裝程式。從管理器開遊戲會在啟動前檢查模組包。已啟用 Steam 設定時，在 Steam 按「開始」也會先檢查模組更新。
 5. 增量更新需符合起始版本、遊戲資料、檔案雜湊及作者簽章。離線或目標檔衝突時略過，無法安全復原則暫停啟動。遇到自訂版本請保留備份，不要直接覆蓋。全量安裝包的 SHA-256 固定在管理器內。管理器 1.0.0 的初次更新目錄問題已修正，建議先升級。
+
+## Steam 一鍵設定
+
+- 建議先登入要使用的 Steam 帳號、關閉遊戲並等待下載與同步完成。管理器會正常退出並重新開啟正在執行的 Steam。若 Steam 原本關閉，只在能辨識最近或自動登入帳號時設定，不會開啟 Steam。
+- 只調整選定帳號中 ICARUS 的啟動選項，保留原有 -dx11、-dx12 等參數。已有其他 %command% 啟動器、正在遊玩或帳號不明時，會略過並顯示提示。可在模組總覽按「設定 Steam」重試。
+- 在模組總覽按「還原 Steam 設定」即可停用。移除管理器時會先嘗試還原。如果多個帳號曾分別啟用，請在各帳號完成還原後再移除程式。Steam 若變更本機設定格式，請先核對 ICARUS 內容中的啟動選項。
+- 本機測試已確認 Steam 重新開啟後設定保留、重複設定不會疊加，還原後原本空白的選項恢復，其他帳號設定未改動。未在本輪實際從 Steam 按開始進入遊戲。
 
 ## 監測與移除
 
 監測預設關閉。遊戲關閉時可選裝 CoyoteFrame，再啟動遊戲並保持管理器開啟。用 Ctrl + Alt + F10 或「效能監測」按鈕切換。管理器顯示最近 60 筆引擎幀率、平均、最長幀及超過 50 ms 的次數，不含插幀。未裝元件時只顯示 CPU 和工作集記憶體。統計留在本機。
 
-關閉遊戲後先還原 Steam 啟動選項。按「移除模組包」可預覽將依安裝紀錄還原的檔案。曾疊裝多版時，還原後可能仍有舊模組。已改動或共用的檔案可能保留。可搜尋「ICARUS Manager 解除安裝」，或在 Windows 的「已安裝的應用程式」移除管理器。備份在遊戲目錄 IcarusModBackups。紀錄位於 %LOCALAPPDATA%\IcarusClientPack\last.log。
+關閉遊戲後可先按「還原 Steam 設定」。按「移除模組包」可預覽將依安裝紀錄還原的檔案。曾疊裝多版時，還原後可能仍有舊模組。已改動或共用的檔案可能保留。可搜尋「ICARUS Manager 解除安裝」，或在 Windows 的「已安裝的應用程式」移除管理器。備份在遊戲目錄 IcarusModBackups。紀錄位於 %LOCALAPPDATA%\IcarusClientPack\last.log。
 
 ## 2026-12-13 測試範圍
 
