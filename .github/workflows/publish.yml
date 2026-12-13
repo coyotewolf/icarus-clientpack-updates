@@ -1,0 +1,32 @@
+name: Verify and publish manager
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Manager version (x.y.z)'
+        required: true
+        type: string
+      publish:
+        description: 'Promote a signed draft and advance manager.json'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: stable-manager
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: windows-2022
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check signature, package and version before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          PROMOTE: ${{ inputs.publish }}
+        run: ./.github/Publish.ps1 -Version $env:VERSION -Publish:($env:PROMOTE -eq 'true')
