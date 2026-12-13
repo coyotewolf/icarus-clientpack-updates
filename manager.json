@@ -1,1 +1,6 @@
-{"product":"ICARUSManager","version":"1.2.0"}
+{
+    "product":  "ICARUSManager",
+    "version":  "1.3.0",
+    "sha256":  "7add9a2023835b573c54b7ca496d1a0305680f73f11b84f27fd746db8283fad3",
+    "signature":  "fyN51cJkrvx6pKbUQz9bGRrsl7au3zgkSZqT4ChmfTxv5Y6PR7i4PbZYQFBcCo2AxNRJST0PDuPJ0suZIsAvyTP4kXZm13pzevn2HJWqisQXi19XkGWRzFPTp/n4UpNFQN8vUsTBP//FL3laWP+QPjksKz6IgeQ5Br1jhrITCIoAAeKD1wC/OF7vhVS2im4i0BfuxzSc9WqTR33e0WN9tZ9EVVFJM2MpwAZA44v/+YbQUvP7c73nZFsk+7hN7Z0aaPxqZwOWCEKnZADZWHA6NDAs2ODKbe5iYKctD9u36dmNVyHSgvwtkgFfUB/HNDXfl+A6Qi19lb9PH2t3jvcyJqHK1uvW4Pjy0dL0kZc+fLfQ5/+5K/UtaZ6jLvzRRLNlcGa24CBA1Jxf6BSvETBPSeg61nrsRhcYcxyjoRJpfvrnEg2/PuMy/3eyGWH9FtxT0y1YVeTaoGqRTsRt+gQH/vsn+qy9SjxhAslOCWYQoPUblwZVrS17FhgW0JcWnjys"
+}
