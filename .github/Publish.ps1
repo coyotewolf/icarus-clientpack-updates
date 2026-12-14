@@ -11,6 +11,15 @@ $old=Read-Json manager.json
 $prev=Read-Json latest.json
 $tag="manager-v$Version"
 $dir=(New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString('N')))).FullName
+$repair=$false
+if(!$Publish -and $env:GITHUB_EVENT_NAME -eq 'repository_dispatch'){
+ $event=Read-Json $env:GITHUB_EVENT_PATH
+ if($event.action -ceq 'check-manager' -and $event.client_payload.repair){
+  if($Version -cne '1.5.0' -or $old.sha256 -cne 'f2e2b9defed5ef2c50e1beccb8ffe1f86cedbea7778b813ad573a5f532d736a0' -or $event.client_payload.repair -cnotmatch '^[a-f0-9]{64}$'){throw 'Invalid repair request'}
+  $repair=$true
+  $tag='manager-v1.5.0-ui-review'
+ }
+}
 $release=gh release view $tag --json isDraft,assets,tagName|ConvertFrom-Json
 if($release.tagName -cne $tag){throw 'Tag mismatch'}
 $exe='ICARUS-Manager-Setup.exe'
@@ -25,7 +34,7 @@ function Check-Remote($TagName,$Names,$Folder){
   if((HexDigest "$Folder/$n") -cne (HexDigest "$dir/$n")){throw "Download mismatch $n"}
  }
 }
-if(!$Publish -and $Version -ceq $old.version){
+if(!$repair -and !$Publish -and $Version -ceq $old.version){
  $zip="ICARUS-ClientPack-$($prev.version)-161510.zip"
  Fetch-Assets $tag @($exe,$zip,'SHA256SUMS.txt') $dir
  $expected=if($Version -ceq '1.4.3'){'8efb0ecb8455fbfd154564cf2041f441662f3ca858e4811137c1e7ef6c7a790a'}else{(Read-Json bundle.json).full}
@@ -35,7 +44,7 @@ if(!$Publish -and $Version -ceq $old.version){
  Write-Host 'PASS current signed versions and downloaded assets'
  return
 }
-if([version]$Version -le [version]$old.version){throw 'Not an upgrade'}
+if(!$repair -and [version]$Version -le [version]$old.version){throw 'Not an upgrade'}
 $meta=@('manager.json','latest.json','catalog.json','bundle.json','SHA256SUMS.txt')
 Fetch-Assets $tag $meta $dir
 $m=Read-Json "$dir/manager.json";$c=Read-Json "$dir/latest.json"
@@ -43,6 +52,7 @@ if($m.version -cne $Version -or $c.version -cnotmatch '^\d+\.\d+\.\d+\z' -or $c.
 $zip="ICARUS-ClientPack-$($c.version)-161510.zip"
 $assets=@($exe,$zip)
 $changed=$prev.version -cne $c.version
+if($repair -and (!$release.isDraft -or $changed -or $m.sha256 -cne $event.client_payload.repair -or (Read-Json "$dir/bundle.json").full -cne (Read-Json bundle.json).full)){throw 'Repair candidate mismatch'}
 if($changed){
  $patch="Icarus-client-$($c.build).zip"
  $clientTag="client-$($c.build)"
