@@ -15,9 +15,9 @@ $repair=$false
 if(!$Publish -and $env:GITHUB_EVENT_NAME -eq 'repository_dispatch'){
  $event=Read-Json $env:GITHUB_EVENT_PATH
  if($event.action -ceq 'check-manager' -and $event.client_payload.repair){
-  if($Version -cne '1.5.0' -or $old.sha256 -cne 'f2e2b9defed5ef2c50e1beccb8ffe1f86cedbea7778b813ad573a5f532d736a0' -or $event.client_payload.repair -cnotmatch '^[a-f0-9]{64}$'){throw 'Invalid repair request'}
+  if($Version -cne '1.5.0' -or $old.sha256 -cne 'ac23e4ecbe5757a38d850150befdb141e9d44c44085df851ec9693a19d5106a1' -or $event.client_payload.repair -cnotmatch '^[a-f0-9]{64}$'){throw 'Invalid repair request'}
   $repair=$true
-  $tag='manager-v1.5.0-ui-review'
+  $tag='manager-v1.5.0-overlay-review'
  }
 }
 $release=gh release view $tag --json isDraft,assets,tagName|ConvertFrom-Json
