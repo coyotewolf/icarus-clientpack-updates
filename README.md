@@ -1,6 +1,6 @@
-# ICARUS Manager 1.4.6 與繁中模組包 1.5.2
+# ICARUS Manager 1.5.0 與繁中模組包 1.5.2
 
-[下載 Windows x64 安裝程式](https://github.com/coyotewolf/icarus-clientpack-updates/releases/download/manager-v1.4.6/ICARUS-Manager-Setup.exe) · [離線 ZIP 與 SHA-256](https://github.com/coyotewolf/icarus-clientpack-updates/releases/tag/manager-v1.4.6)
+[下載 Windows x64 安裝程式](https://github.com/coyotewolf/icarus-clientpack-updates/releases/download/manager-v1.5.0/ICARUS-Manager-Setup.exe) · [離線 ZIP 與 SHA-256](https://github.com/coyotewolf/icarus-clientpack-updates/releases/tag/manager-v1.5.0)
 
 **適用 ICARUS 3.1.0.161510（Ursa，Steam Build 27305688）。** 請確認專用伺服器使用相容的資料表。
 
