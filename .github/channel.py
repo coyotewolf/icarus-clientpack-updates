@@ -26,7 +26,13 @@ def index(m):
     return entries
 
 def changes(a,b):
+    # Only this audited full-installer migration includes new runtimes/settings.
+    def fp(m):return digest(encode([m['files'],m['mods']]))
+    migration=(a['version']=='1.5.2' and b['version']=='1.5.3' and
+               fp(a)=='eb2a86c448fb6b819956104d8d9b04b23e5605963f94392faeee26e6c56dfd91' and
+               fp(b)=='df26c669217682a1463acb10f38b1142a146e94f69249500fe0e11c0f320f40b')
     for k in set(a)|set(b):
+        if k=='mods' and migration:continue
         if k not in ('files','version','clientRevision','modVersions','pakSha256','baseTranslationSha256'):
             require(a.get(k)==b.get(k),'manual migration required: '+k)
     x,y=index(a),index(b)
@@ -34,7 +40,7 @@ def changes(a,b):
     result=[]
     for k,h in y.items():
         if x.get(k)==h: continue
-        require(re.fullmatch(r'Icarus/(Content/Paks/[Mm]ods/[\w.-]+\.pak|Binaries/Win64/ue4ss/Mods/[\w.-]+/(?:[\w .-]+/)*[\w .-]+\.(?:lua|png|dll|js|cjs))',k,re.I)
+        require(migration or re.fullmatch(r'Icarus/(Content/Paks/[Mm]ods/[\w.-]+\.pak|Binaries/Win64/ue4ss/Mods/[\w.-]+/(?:[\w .-]+/)*[\w .-]+\.(?:lua|png|dll|js|cjs))',k,re.I)
             and not re.search('config|setting|userdata',P(k).name,re.I),'not patchable: '+k)
         result.append(dict(path=k,before=x.get(k,''),after=h))
     require(0<len(result)<=2048,'expected 1..2048 changes')

@@ -69,7 +69,7 @@ if(!$Publish){return}
 if($changed){
  $found=gh release list --limit 100 --json tagName,isDraft|ConvertFrom-Json|Where-Object tagName -ceq $clientTag
  if(!$found){
-  gh release create $clientTag "$dir/$patch" --draft --target main --title "ClientPack $($c.version) incremental update" --notes "Automatic delta for ClientPack $($prev.version) to $($c.version). Use the full manager installer for fresh installations."
+  gh release create $clientTag "$dir/$patch" --draft --target main --title "ClientPack $($c.version) incremental update" --notes "Automatic delta for ClientPack $($prev.version) to $($c.version). For ClientPack 1.5.3 install ICARUS-Manager-Setup.exe manually. Do not extract this incremental archive."
  }
  Check-Remote $clientTag @($patch) "$dir/check-patch"
  if(!$found -or $found.isDraft){gh release edit $clientTag --draft=false --latest=false}
@@ -85,6 +85,11 @@ if($changed){
 }
 foreach($n in 'manager.json','latest.json','catalog.json','bundle.json'){Copy-Item "$dir/$n" $n -Force}
 $readme=Get-Content README.md -Raw
+if($Version -eq '1.5.1'){
+ $readme=$readme -replace '(?m)^- 管理器 1\.4\.0 且.*$', '- **舊版玩家請手動安裝 1.5.1**。關閉遊戲和管理器後執行上方 EXE，若仍顯示舊版模組，請按「安裝或修復」。舊版管理器的 32 MiB 下載上限無法容納本次更新。'
+ $readme=$readme -replace '(?m)^- 管理器 1\.3\.0 請.*$', '- 選用記住伺服器密碼時，密碼以明文儲存在本機。請勿分享密碼檔。'
+ $readme=$readme.Replace('首次安裝會將遊戲地圖鍵改為 N','保留玩家原有地圖按鍵').Replace('遊戲關閉時可選裝 CoyoteFrame','完整模組包含 CoyoteFrame，支援 LuaFrame 函式分析與報表匯出')
+}
 $readme.Replace("manager-v$($old.version)","manager-v$Version").Replace("ICARUS Manager $($old.version)","ICARUS Manager $Version").Replace("繁中模組包 $($prev.version)","繁中模組包 $($c.version)")|Set-Content README.md -Encoding utf8NoBOM -NoNewline
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

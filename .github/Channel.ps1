@@ -31,7 +31,7 @@ function Test-Channel($Dir,$Key,[switch]$Installed){
  $exe='ICARUS-Manager-Setup.exe';$zip="ICARUS-ClientPack-$($c.version)-161510.zip"
  if((HexDigest "$Dir/$exe") -cne $m.sha256 -or (HexDigest "$Dir/$zip") -cne $b.full){throw 'Artifact mismatch'}
  $file=Get-Item "$Dir/$exe"
- if($file.Length -gt 32MB -or ([version]$file.VersionInfo.FileVersion).ToString(3) -cne $m.version){throw 'EXE version or size'}
+ if($file.Length -gt 500MB -or ([version]$file.VersionInfo.FileVersion).ToString(3) -cne $m.version){throw 'EXE version or size'}
  $expected=@("$($m.sha256)  $exe","$($b.full)  $zip")
  $patch="Icarus-client-$($c.build).zip"
  if(Test-Path "$Dir/$patch"){
