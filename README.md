@@ -1,12 +1,12 @@
-# ICARUS Manager 1.5.0 與繁中模組包 1.5.2
+# ICARUS Manager 1.5.1 與繁中模組包 1.5.3
 
-[下載 Windows x64 安裝程式](https://github.com/coyotewolf/icarus-clientpack-updates/releases/download/manager-v1.5.0/ICARUS-Manager-Setup.exe) · [離線 ZIP 與 SHA-256](https://github.com/coyotewolf/icarus-clientpack-updates/releases/tag/manager-v1.5.0)
+[下載 Windows x64 安裝程式](https://github.com/coyotewolf/icarus-clientpack-updates/releases/download/manager-v1.5.1/ICARUS-Manager-Setup.exe) · [離線 ZIP 與 SHA-256](https://github.com/coyotewolf/icarus-clientpack-updates/releases/tag/manager-v1.5.1)
 
 **適用 ICARUS 3.1.0.161510（Ursa，Steam Build 27305688）。** 請確認專用伺服器使用相容的資料表。
 
 - 新玩家下載 **ICARUS-Manager-Setup.exe** 即可。已內含完整模組包，支援離線安裝。需要 Windows x64 和 .NET Framework 4.8。
-- 管理器 1.4.0 且已啟用 Steam 啟動設定與自動更新的玩家，關閉管理器後從 Steam 啟動遊戲即可。模組包差分更新需符合原版檔案雜湊。若無對應升級路徑或檔案已修改，請先備份，再使用最新版安裝程式。
-- 管理器 1.3.0 請開啟管理器一次更新。1.2.0 或更早版本請下載新版安裝程式。
+- **舊版玩家請手動安裝 1.5.1**。關閉遊戲和管理器後執行上方 EXE，若仍顯示舊版模組，請按「安裝或修復」。舊版管理器的 32 MiB 下載上限無法容納本次更新。
+- 選用記住伺服器密碼時，密碼以明文儲存在本機。請勿分享密碼檔。
 
 ### 小地圖
 按 M＋F5 或 M＋Home 開啟設定。九個顯示選項改為自繪勾號。北方 N 可調整 RGB 顏色與大小，地圖標記和玩家箭頭可分別縮放至 50%～200%。沿用原有設定，保留 M＋F4 標記總開關。
@@ -18,7 +18,7 @@
 
 ## 安裝方式
 
-關閉遊戲與管理器後執行 EXE，按「一鍵安裝」。預設一併安裝模組包與設定 Steam，首次安裝會將遊戲地圖鍵改為 N。若只需要管理器，請取消兩個選項。遊戲位置會自動偵測，也可手選。管理器安裝在目前使用者的 LocalAppData。
+關閉遊戲與管理器後執行 EXE，按「一鍵安裝」。預設一併安裝模組包與設定 Steam，保留玩家原有地圖按鍵。若只需要管理器，請取消兩個選項。遊戲位置會自動偵測，也可手選。管理器安裝在目前使用者的 LocalAppData。
 
 若安裝的是較早的 Week 261 模組包，請先備份，再用完整安裝程式升級。原 Week 261 包僅支援 3.0.39.161024。遇到自訂檔案衝突時請保留備份，避免直接覆蓋。
 
@@ -31,7 +31,7 @@
 
 ## 監測與移除
 
-監測預設關閉。遊戲關閉時可選裝 CoyoteFrame，再啟動遊戲並保持管理器開啟。用 Ctrl + Alt + F10 或「效能監測」按鈕切換。管理器顯示最近 60 筆引擎幀率、平均、最長幀及超過 50 ms 的次數，不含插幀。未裝元件時只顯示 CPU 和工作集記憶體。統計留在本機。
+監測預設關閉。完整模組包含 CoyoteFrame，支援 LuaFrame 函式分析與報表匯出，再啟動遊戲並保持管理器開啟。用 Ctrl + Alt + F10 或「效能監測」按鈕切換。管理器顯示最近 60 筆引擎幀率、平均、最長幀及超過 50 ms 的次數，不含插幀。未裝元件時只顯示 CPU 和工作集記憶體。統計留在本機。
 
 關閉遊戲後可先按「還原 Steam 設定」。按「移除模組包」可預覽將依安裝紀錄還原的檔案。曾疊裝多版時，還原後可能仍有舊模組。已改動或共用的檔案可能保留。可搜尋「ICARUS Manager 解除安裝」，或在 Windows 的「已安裝的應用程式」移除管理器。備份在遊戲目錄 IcarusModBackups。紀錄位於 %LOCALAPPDATA%\IcarusClientPack\last.log。
 
