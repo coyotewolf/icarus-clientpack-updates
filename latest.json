@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "product": "icarus-clientpack-zhTW",
+  "channel": "stable",
+  "version": "1.5.4",
+  "build": 2026121404,
+  "revision": "ci-2026121404",
+  "fromVersion": "1.5.3",
+  "fromRevision": "ci-2026121403",
+  "gameDataSha256": "02839ee8d484db4c8ede69a24bb6c6aa23178cdacff543f1d7ad8512a9a73133",
+  "sha256": "8eafe8bc5afdae5c39f231adbb040cba8fb39f62f30ad2c0f9831362079d0fa3",
+  "signature": "dhaAZYNtvKzCSp3uhbxCmUdWBmG9vivU647r+Qqq3K4l7dMOfxw70hcnlBMMJN5Y2C+iF1L0+Yh4k1sttfqVT3DzMlxhYHBkyHGldJxsfmtmKfuxXOLZeSPdtviN/Wc44ZismXx3u9RlVliipa3n4EJog8AzeRE/JBTXviH3iX+uKuGEXX9BgkBrF48ZQVWCQHpMtt8Agfxk0w7Ar6w74n2tT3W1d5/srftHenC2J7sKKFCS5Of7gnjDpO9DM18Fh0A0+wdlvsIyFMupTcGuParulpYF/SJ2dadcNvfREKczgIltGvFGttn5DNwVFmf3NXcAi790RZGJ9H7qc7XJK+RX5xxhcPMAtIgXgsO974JieldUkz+yMTJMJyNeEGCDp6vquQBnnV69Z+KJwnWxlrFMroRG+8nTO81bfiexkfEH1aTFR3EgrhBhHF4bCwMsHEG6BcUJtOEJWNz7QBRjr3elqzbul+7t/iwLi2LiTGG3khkd5DF3KrAFCHs5NgpJ"
+}
